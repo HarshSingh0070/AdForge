@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ──────────────────────────────────── */
+:root {
+  --red-500:    #e11d48;
+  --red-400:    #f43f5e;
+  --red-600:    #be123c;
+  --red-700:    #9f1239;
+  --red-900:    #4c0519;
+  --amber-400:  #fbbf24;
+  --bg-base:    #070707;
+  --bg-surface: #100b0b;
+  --card-bg:    rgba(255,255,255,0.022);
+  --card-border:rgba(225,29,72,0.15);
+}
+
+/* ── Reset / Base ───────────────────────────────────── */
+::selection { background: rgba(225,29,72,0.38); color:#fff; }
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: #070707; }
+::-webkit-scrollbar-thumb  { background: linear-gradient(#be123c,#e11d48); border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background: #f43f5e; }
+
+/* ── Utilities ──────────────────────────────────────── */
+@layer utilities {
+
+  /* Gradient text — fire red → crimson → amber */
+  .gradient-text {
+    background: linear-gradient(125deg, #ff6b6b 0%, #e11d48 40%, #fb923c 80%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Accent text */
+  .text-red-accent  { color: #f43f5e; }
+  .text-gold-accent { color: #fbbf24; }
+
+  /* Cards */
+  .glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 1.125rem;
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  .glass-card-hover {
+    background: rgba(255,255,255,0.018);
+    border: 1px solid rgba(255,255,255,0.055);
+    border-radius: 1.125rem;
+    backdrop-filter: blur(20px);
+    transition: all 0.45s cubic-bezier(0.23,1,0.32,1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(225,29,72,0.06);
+    border-color: rgba(225,29,72,0.38);
+    box-shadow:
+      0 0 0 1px rgba(225,29,72,0.12),
+      0 8px 40px rgba(225,29,72,0.14),
+      0 24px 64px rgba(0,0,0,0.55);
+    transform: translateY(-5px);
+  }
+
+  /* Buttons */
+  .gradient-button {
+    background: linear-gradient(135deg, #9f1239 0%, #e11d48 50%, #dc2626 100%);
+    box-shadow: 0 4px 28px rgba(225,29,72,0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+    transition: all 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .gradient-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #be123c 0%, #f43f5e 55%, #ef4444 100%);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
+  .gradient-button:hover::before  { opacity: 1; }
+  .gradient-button:hover {
+    box-shadow: 0 8px 48px rgba(225,29,72,0.65), inset 0 1px 0 rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+  }
+  .gradient-button:active { transform: translateY(0); }
+  .gradient-button > * { position: relative; z-index: 1; }
+
+  /* Section divider */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg,transparent,rgba(225,29,72,0.4),transparent);
+  }
+
+  /* Number badge */
+  .step-badge {
+    background: linear-gradient(135deg, #e11d48, #9f1239);
+    box-shadow: 0 0 20px rgba(225,29,72,0.5);
+  }
+
+  /* ── Custom animations ── */
+  .fade-in-up   { animation: fadeInUp 0.75s cubic-bezier(0.23,1,0.32,1) both; }
+  .scale-in     { animation: scaleIn  0.5s cubic-bezier(0.23,1,0.32,1) both; }
+  .float        { animation: floatY   7s ease-in-out infinite; }
+  .pulse-glow   { animation: pulseGlow 2.8s ease-in-out infinite; }
+  .glow-border  { animation: glowBorder 2.5s ease-in-out infinite; }
+  .text-flicker { animation: textFlicker 5s ease-in-out infinite; }
+  .shimmer-bg   { animation: shimmerBG 3s linear infinite; }
+  .slide-in-left  { animation: slideInLeft  0.7s cubic-bezier(0.23,1,0.32,1) both; }
+  .slide-in-right { animation: slideInRight 0.7s cubic-bezier(0.23,1,0.32,1) both; }
+  .spin-slow    { animation: spinSlow 10s linear infinite; }
+  .bounce-soft  { animation: bounceSoft 2s ease-in-out infinite; }
+}
+
+/* ── Keyframes ──────────────────────────────────────── */
+@keyframes fadeInUp    { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes scaleIn     { from{opacity:0;transform:scale(0.9)}        to{opacity:1;transform:scale(1)} }
+@keyframes floatY      { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+@keyframes pulseGlow   {
+  0%,100%{box-shadow:0 0 20px rgba(225,29,72,0.25)}
+  50%{box-shadow:0 0 60px rgba(225,29,72,0.55), 0 0 100px rgba(225,29,72,0.18)}
+}
+@keyframes glowBorder  {
+  0%,100%{border-color:rgba(225,29,72,0.22);box-shadow:0 0 8px rgba(225,29,72,0.06)}
+  50%{border-color:rgba(225,29,72,0.68);box-shadow:0 0 32px rgba(225,29,72,0.28)}
+}
+@keyframes textFlicker {
+  0%,90%,100%{opacity:1} 92%{opacity:0.82} 94%{opacity:1} 96%{opacity:0.88}
+}
+@keyframes shimmerBG {
+  0%{background-position:-200% 0} 100%{background-position:200% 0}
+}
+@keyframes slideInLeft  { from{opacity:0;transform:translateX(-30px)} to{opacity:1;transform:translateX(0)} }
+@keyframes slideInRight { from{opacity:0;transform:translateX(30px)}  to{opacity:1;transform:translateX(0)} }
+@keyframes spinSlow     { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes bounceSoft   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+
+/* ── Noise texture ──────────────────────────────────── */
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  opacity:0.02;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px 180px;
+}
+
+/* ── Spotlight effect on hero ───────────────────────── */
+.spotlight {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(600px circle at var(--x,50%) var(--y,50%),rgba(225,29,72,0.06),transparent 70%);
+  transition:background 0.1s;
+}
+
+/* ── Orbit ring decoration ──────────────────────────── */
+.orbit-ring {
+  border:1px solid rgba(225,29,72,0.12);
+  border-radius:50%;
+  position:absolute;
+  animation:spinSlow 15s linear infinite;
+}
